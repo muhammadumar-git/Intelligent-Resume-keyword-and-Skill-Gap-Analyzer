@@ -1,0 +1,13 @@
+Job Title: AI & Machine Learning Engineering Intern
+
+Role Overview:
+Join our Applied AI engineering team to prototype, test, and deploy modern Machine Learning and Deep Learning solutions.
+
+Requirements:
+- Proficiency in Python with clean Object-Oriented Programming (OOP) practices.
+- Practical experience with Machine Learning, Deep Learning, PyTorch or TensorFlow, and Scikit-learn.
+- Experience with Natural Language Processing (NLP) or Large Language Models (LLMs) and Hugging Face Transformers.
+- Ability to build model-serving APIs with FastAPI or Streamlit prototypes.
+- Experience with Git, GitHub, Docker, Linux, and automated Unit Testing using pytest.
+- Basic knowledge of CI/CD workflows and PostgreSQL or MongoDB databases.
+- Strong analytical problem solving and teamwork abilities.

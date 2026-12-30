@@ -1,0 +1,20 @@
+Job Title: Junior Data Scientist
+
+About the Role:
+We are seeking a Junior Data Scientist to join our Analytics & AI team. You will analyze large datasets, build predictive machine learning models, and communicate actionable insights to business stakeholders.
+
+Key Responsibilities:
+- Clean, transform, and analyze structured and unstructured data using Python, Pandas, and NumPy.
+- Write complex SQL queries against PostgreSQL databases to build ETL data pipelines.
+- Develop, validate, and tune Machine Learning models using Scikit-learn and feature engineering best practices.
+- Build interactive KPI dashboards in Power BI or Tableau and present statistical analysis clearly.
+- Apply Natural Language Processing (NLP), TF-IDF, and Cosine Similarity for text analytics projects.
+- Collaborate with engineering teams using Git, GitHub, Docker, and AWS cloud services.
+
+Required Qualifications:
+- Strong proficiency in Python and SQL (Python and SQL used daily).
+- Hands-on experience with Pandas, NumPy, Matplotlib, and Scikit-learn.
+- Solid foundation in Statistics, Data Analysis, and Machine Learning.
+- Experience with Docker containerization and AWS (S3, EC2, or SageMaker) is highly desired.
+- Familiarity with Power BI or Tableau for executive reporting.
+- Strong communication, problem solving, and teamwork skills.

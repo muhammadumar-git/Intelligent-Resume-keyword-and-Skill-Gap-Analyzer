@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "description": "Maintainable skill dictionary with categories, canonical names, aliases, and learning suggestions for the Intelligent Resume Keyword & Skill Gap Analyzer.",
+  "categories": {
+    "Programming Languages": [
+      {"name": "Python", "aliases": ["python3", "py"], "suggestion": "Build a data analysis or automation project in Python and list specific libraries used."},
+      {"name": "Java", "aliases": ["core java", "java se"], "suggestion": "Highlight object-oriented Java applications, coursework, or backend services."},
+      {"name": "C++", "aliases": ["cpp", "c plus plus"], "suggestion": "Showcase algorithms, data structures, or performance-critical C++ coursework."},
+      {"name": "C#", "aliases": ["csharp", "c sharp"], "suggestion": "Demonstrate C#/.NET projects or desktop/web application development."},
+      {"name": "JavaScript", "aliases": ["js", "ecmascript", "es6"], "suggestion": "Add interactive web or full-stack JavaScript projects to your portfolio."},
+      {"name": "TypeScript", "aliases": ["ts"], "suggestion": "Practice typed frontend or backend development with TypeScript."},
+      {"name": "SQL", "aliases": ["structured query language", "tsql", "plsql"], "suggestion": "Practice writing joins, CTEs, and aggregations in SQL and highlight database projects."},
+      {"name": "R", "aliases": ["r programming", "rstudio"], "suggestion": "Include statistical modeling or visualization work completed in R."},
+      {"name": "Bash", "aliases": ["shell scripting", "bash scripting", "linux shell"], "suggestion": "Document command-line automation or shell scripts used in your workflows."},
+      {"name": "HTML", "aliases": ["html5"], "suggestion": "Include responsive web pages or templates built with semantic HTML5."},
+      {"name": "CSS", "aliases": ["css3", "tailwind css", "tailwind"], "suggestion": "Highlight UI styling or responsive layout projects using modern CSS."}
+    ],
+    "Data Science & Machine Learning": [
+      {"name": "Machine Learning", "aliases": ["ml", "predictive modeling", "supervised learning", "unsupervised learning"], "suggestion": "Detail end-to-end machine learning workflows including feature engineering and evaluation metrics."},
+      {"name": "Deep Learning", "aliases": ["dl", "neural networks", "deep neural networks"], "suggestion": "Showcase neural network architectures (CNNs, RNNs, or Transformers) you trained or fine-tuned."},
+      {"name": "Natural Language Processing", "aliases": ["nlp", "text mining", "text analytics"], "suggestion": "Add an NLP project covering tokenization, TF-IDF, embeddings, or text classification."},
+      {"name": "Computer Vision", "aliases": ["cv", "image processing", "object detection"], "suggestion": "Document image classification or detection models built with OpenCV or PyTorch."},
+      {"name": "Data Analysis", "aliases": ["exploratory data analysis", "eda", "data analytics"], "suggestion": "Emphasize EDA insights, KPI summaries, and business decisions driven by your analysis."},
+      {"name": "Feature Engineering", "aliases": ["feature selection", "feature extraction"], "suggestion": "Explain how you transformed raw data into predictive features and measured model lift."},
+      {"name": "Statistics", "aliases": ["statistical analysis", "hypothesis testing", "probability", "a/b testing"], "suggestion": "Highlight statistical tests, confidence intervals, or experimental design experience."},
+      {"name": "TF-IDF", "aliases": ["tfidf", "term frequency inverse document frequency"], "suggestion": "Show text vectorization and similarity scoring work using TF-IDF."},
+      {"name": "Cosine Similarity", "aliases": ["similarity matching", "vector similarity"], "suggestion": "Include information retrieval or document-matching applications using cosine similarity."},
+      {"name": "Time Series", "aliases": ["time series forecasting", "forecasting", "arima"], "suggestion": "Add a forecasting project demonstrating seasonality handling and backtesting."},
+      {"name": "Large Language Models", "aliases": ["llm", "llms", "generative ai", "genai", "prompt engineering"], "suggestion": "Build a small RAG or prompt-engineering prototype and document evaluation results."}
+    ],
+    "Python Data & AI Libraries": [
+      {"name": "NumPy", "aliases": ["numpy"], "suggestion": "Highlight vectorized numerical computing and matrix operations performed with NumPy."},
+      {"name": "Pandas", "aliases": ["pandas", "dataframes"], "suggestion": "Show data cleaning, merging, and aggregation pipelines built with Pandas."},
+      {"name": "Matplotlib", "aliases": ["matplotlib", "pyplot"], "suggestion": "Include clear analytical charts and visual storytelling built with Matplotlib."},
+      {"name": "Seaborn", "aliases": ["seaborn"], "suggestion": "Use Seaborn for statistical visualizations in your EDA notebooks and portfolio."},
+      {"name": "Scikit-learn", "aliases": ["sklearn", "scikit learn"], "suggestion": "Document classification, regression, clustering, or pipeline workflows using scikit-learn."},
+      {"name": "TensorFlow", "aliases": ["tensorflow", "keras", "tf2"], "suggestion": "Train and evaluate a deep learning model using TensorFlow/Keras."},
+      {"name": "PyTorch", "aliases": ["torch"], "suggestion": "Implement and train a neural network in PyTorch and share the repository."},
+      {"name": "OpenCV", "aliases": ["cv2"], "suggestion": "Showcase image preprocessing or computer vision scripts built with OpenCV."},
+      {"name": "NLTK", "aliases": ["natural language toolkit"], "suggestion": "Demonstrate text preprocessing, stopword removal, or lemmatization with NLTK."},
+      {"name": "spaCy", "aliases": ["spacy"], "suggestion": "Build a named-entity recognition or linguistic pipeline using spaCy."},
+      {"name": "Hugging Face", "aliases": ["huggingface", "transformers"], "suggestion": "Fine-tune or run inference with pretrained Hugging Face Transformers models."}
+    ],
+    "Web, UI & Backend Frameworks": [
+      {"name": "Streamlit", "aliases": ["streamlit"], "suggestion": "Deploy an interactive data or ML dashboard using Streamlit."},
+      {"name": "Django", "aliases": ["django rest framework", "drf"], "suggestion": "Build a database-backed web application or REST API using Django."},
+      {"name": "Flask", "aliases": ["flask"], "suggestion": "Create a lightweight Python microservice or model-serving endpoint with Flask."},
+      {"name": "FastAPI", "aliases": ["fast api"], "suggestion": "Expose an ML model behind a typed REST API using FastAPI."},
+      {"name": "React", "aliases": ["reactjs", "react.js"], "suggestion": "Highlight component-based frontend applications built with React."},
+      {"name": "Node.js", "aliases": ["nodejs", "express", "expressjs"], "suggestion": "Add backend API experience using Node.js and Express."},
+      {"name": "REST API", "aliases": ["restful api", "rest apis", "web apis", "api integration"], "suggestion": "Document endpoints you designed, consumed, or tested using RESTful principles."}
+    ],
+    "Databases & Data Engineering": [
+      {"name": "PostgreSQL", "aliases": ["postgres"], "suggestion": "Practice schema design, indexing, and analytical SQL queries in PostgreSQL."},
+      {"name": "MySQL", "aliases": ["mysql"], "suggestion": "Include relational database design and query optimization work in MySQL."},
+      {"name": "MongoDB", "aliases": ["mongo", "nosql"], "suggestion": "Showcase document modeling and aggregation pipelines using MongoDB."},
+      {"name": "SQLite", "aliases": ["sqlite3"], "suggestion": "Use SQLite for lightweight local persistence in Python projects."},
+      {"name": "ETL", "aliases": ["data pipelines", "data engineering", "elt"], "suggestion": "Document automated data extraction, transformation, and loading workflows."},
+      {"name": "Apache Spark", "aliases": ["spark", "pyspark"], "suggestion": "Learn distributed data processing fundamentals using PySpark."}
+    ],
+    "BI & Visualization Tools": [
+      {"name": "Power BI", "aliases": ["powerbi", "dax"], "suggestion": "Create an interactive KPI dashboard in Power BI and publish screenshots."},
+      {"name": "Tableau", "aliases": ["tableau desktop", "tableau public"], "suggestion": "Publish an exploratory dashboard on Tableau Public to demonstrate BI skills."},
+      {"name": "Excel", "aliases": ["microsoft excel", "ms excel", "pivot tables", "vlookup"], "suggestion": "Highlight spreadsheet modeling, pivot tables, and data cleaning in Excel."},
+      {"name": "Plotly", "aliases": ["plotly", "dash"], "suggestion": "Add interactive charts built with Plotly to your analytics projects."}
+    ],
+    "Tools, Cloud & DevOps": [
+      {"name": "Git", "aliases": ["git version control", "version control"], "suggestion": "Maintain clean commit histories, branches, and pull requests using Git."},
+      {"name": "GitHub", "aliases": ["github", "github actions"], "suggestion": "Keep a well-documented GitHub portfolio with READMEs and reproducible code."},
+      {"name": "Docker", "aliases": ["docker", "containerization", "containers"], "suggestion": "Containerize a Python or Streamlit application with a Dockerfile."},
+      {"name": "AWS", "aliases": ["amazon web services", "ec2", "s3", "sagemaker"], "suggestion": "Gain hands-on familiarity with core AWS services like S3, EC2, or Lambda."},
+      {"name": "Azure", "aliases": ["microsoft azure", "azure ml"], "suggestion": "Explore deploying ML or web apps on Microsoft Azure."},
+      {"name": "Google Cloud", "aliases": ["gcp", "bigquery", "vertex ai"], "suggestion": "Practice querying datasets in BigQuery or hosting services on GCP."},
+      {"name": "Linux", "aliases": ["ubuntu", "unix"], "suggestion": "Highlight comfort working in Linux terminals, environments, and servers."},
+      {"name": "Jupyter", "aliases": ["jupyter notebook", "jupyterlab", "google colab", "colab"], "suggestion": "Share clean, well-narrated Jupyter or Colab notebooks for your ML experiments."},
+      {"name": "VS Code", "aliases": ["visual studio code", "vscode"], "suggestion": "Use VS Code debugging, linting, and Git integration in your development workflow."}
+    ],
+    "Software Engineering & Testing": [
+      {"name": "Object-Oriented Programming", "aliases": ["oop", "object oriented design", "object oriented programming"], "suggestion": "Structure projects with modular classes, clear responsibilities, and docstrings."},
+      {"name": "Unit Testing", "aliases": ["pytest", "unittest", "automated testing", "test driven development", "tdd"], "suggestion": "Write automated unit tests with pytest to verify edge cases and core logic."},
+      {"name": "Data Structures & Algorithms", "aliases": ["dsa", "algorithms", "data structures"], "suggestion": "Highlight algorithmic problem-solving and complexity-aware implementations."},
+      {"name": "CI/CD", "aliases": ["continuous integration", "continuous deployment"], "suggestion": "Set up a basic GitHub Actions workflow to run tests automatically on push."},
+      {"name": "Agile", "aliases": ["scrum", "kanban", "agile methodology"], "suggestion": "Describe sprint planning, milestone tracking, or team collaboration workflows."}
+    ],
+    "Soft & Professional Skills": [
+      {"name": "Communication", "aliases": ["written communication", "verbal communication", "presentation skills"], "suggestion": "Emphasize technical reports, presentations, and stakeholder communication."},
+      {"name": "Problem Solving", "aliases": ["analytical thinking", "critical thinking", "troubleshooting"], "suggestion": "Frame resume bullet points around the problem solved, method used, and measurable result."},
+      {"name": "Teamwork", "aliases": ["collaboration", "cross-functional", "team collaboration"], "suggestion": "Highlight collaborative group projects and clearly state your specific contribution."},
+      {"name": "Project Management", "aliases": ["time management", "leadership", "mentoring"], "suggestion": "Mention leadership roles, milestone coordination, or technical ownership."}
+    ]
+  }
+}
