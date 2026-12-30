@@ -82,6 +82,7 @@ st.markdown(
             padding: 0.8rem 1rem;
             border-radius: 6px;
             font-size: 0.9rem;
+            color: #1E293B;
             margin: 0.6rem 0 1rem 0;
         }
         .disclaimer-box {
@@ -177,14 +178,22 @@ def render_results(report: AnalysisReport) -> None:
         unsafe_allow_html=True,
     )
 
-    tab_charts, tab_gaps, tab_data, tab_text = st.tabs(
-        [
-            "📊 Visual Analytics",
-            "🎯 Skill-Gap Report & Suggestions",
-            "📋 Detailed Tables & Export",
-            "🔍 Preprocessed Text Inspector",
-        ]
-    )
+    view_param = st.query_params.get("view", "").lower()
+    tab_specs = [
+        ("analytics", "📊 Visual Analytics"),
+        ("gaps", "🎯 Skill-Gap Report & Suggestions"),
+        ("tables", "📋 Detailed Tables & Export"),
+        ("text", "🔍 Preprocessed Text Inspector"),
+    ]
+    if view_param in {"analytics", "gaps", "tables", "text"}:
+        tab_specs.sort(key=lambda item: 0 if item[0] == view_param else 1)
+
+    tabs = st.tabs([label for _, label in tab_specs])
+    tab_map = {key: tab for (key, _), tab in zip(tab_specs, tabs)}
+    tab_charts = tab_map["analytics"]
+    tab_gaps = tab_map["gaps"]
+    tab_data = tab_map["tables"]
+    tab_text = tab_map["text"]
 
     with tab_charts:
         col_left, col_right = st.columns([1.35, 1])
@@ -377,9 +386,18 @@ def main() -> None:
         st.divider()
         st.header("🧪 Quick Demo Presets")
         presets = load_sample_presets()
+        preset_keys = list(presets.keys())
+        preset_param = st.query_params.get("preset", "").lower()
+        default_preset_idx = 0
+        if preset_param == "sample1" and len(preset_keys) > 1:
+            default_preset_idx = 1
+        elif preset_param == "sample2" and len(preset_keys) > 2:
+            default_preset_idx = 2
+
         selected_preset = st.selectbox(
             "Load a sample Resume + JD pair:",
-            options=list(presets.keys()),
+            options=preset_keys,
+            index=default_preset_idx,
         )
 
         st.divider()
