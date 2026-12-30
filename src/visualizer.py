@@ -61,7 +61,7 @@ class ChartGenerator:
                 ha="left",
                 fontsize=9.5,
                 fontweight="bold",
-                color="#1B365D",
+                color=cls.PRIMARY,
             )
 
         fig.tight_layout()
@@ -83,7 +83,7 @@ class ChartGenerator:
         labels = [f"Matched ({matched})", f"Missing ({missing})"]
         colors = [cls.SUCCESS, cls.DANGER]
 
-        wedges, texts, autotexts = ax.pie(
+        _, _, autotexts = ax.pie(
             sizes,
             labels=labels,
             colors=colors,
@@ -189,5 +189,96 @@ class ChartGenerator:
         ax.spines["right"].set_visible(False)
         ax.legend(frameon=True, fontsize=8.5)
 
+        fig.tight_layout()
+        return fig
+
+    @classmethod
+    def category_radar_chart(cls, summaries: List[CategorySummary]) -> plt.Figure:
+        """Polar radar chart showing skill coverage percentage across JD categories."""
+        fig = plt.figure(figsize=(5.4, 4.4), dpi=130)
+        if len(summaries) < 3:
+            ax = fig.add_subplot(111)
+            ax.text(
+                0.5,
+                0.5,
+                "Radar chart requires at least 3 JD skill categories.",
+                ha="center",
+                va="center",
+                fontsize=9.5,
+                color=cls.NEUTRAL,
+            )
+            ax.axis("off")
+            return fig
+
+        ax = fig.add_subplot(111, polar=True)
+        labels = [s.category.replace(" & ", "\n& ") for s in summaries[:8]]
+        values = [s.coverage_percent for s in summaries[:8]]
+        angles = np.linspace(0, 2 * np.pi, len(labels), endpoint=False).tolist()
+        values += values[:1]
+        angles += angles[:1]
+
+        ax.plot(angles, values, color=cls.PRIMARY, linewidth=2.2)
+        ax.fill(angles, values, color=cls.SECONDARY, alpha=0.22)
+        ax.set_xticks(angles[:-1])
+        ax.set_xticklabels(labels, fontsize=7.8, color="#222222")
+        ax.set_ylim(0, 100)
+        ax.set_yticks([25, 50, 75, 100])
+        ax.set_yticklabels(["25%", "50%", "75%", "100%"], fontsize=7.5, color=cls.NEUTRAL)
+        ax.set_title("Category Coverage Radar", fontsize=11, fontweight="bold", color=cls.PRIMARY, pad=16)
+        fig.tight_layout()
+        return fig
+
+    @classmethod
+    def batch_comparison_chart(cls, batch_rows: List[dict]) -> plt.Figure:
+        """Grouped bar chart comparing Composite and Keyword Coverage across multiple JDs."""
+        fig, ax = plt.subplots(figsize=(7.0, 3.6), dpi=130)
+        if not batch_rows:
+            ax.text(0.5, 0.5, "No comparison rows available", ha="center", va="center", color=cls.NEUTRAL)
+            ax.axis("off")
+            return fig
+
+        labels = [r["Target Role"] for r in batch_rows]
+        comp = np.array([r["Composite (%)"] for r in batch_rows])
+        cov = np.array([r["Coverage (%)"] for r in batch_rows])
+        x = np.arange(len(labels))
+        width = 0.35
+
+        ax.bar(x - width / 2, comp, width, label="Composite Score (%)", color=cls.PRIMARY)
+        ax.bar(x + width / 2, cov, width, label="Keyword Coverage (%)", color=cls.SUCCESS)
+
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, rotation=18, ha="right", fontsize=8.8)
+        ax.set_ylim(0, 110)
+        ax.set_ylabel("Score (%)")
+        ax.set_title("Multi-Role Match Comparison", fontsize=11, fontweight="bold", color=cls.PRIMARY, pad=10)
+        ax.grid(axis="y", linestyle="--", alpha=0.35)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.legend(fontsize=8.5)
+        fig.tight_layout()
+        return fig
+
+    @classmethod
+    def history_trend_chart(cls, history_df) -> plt.Figure:
+        """Line chart tracking Composite and Coverage scores over saved runs."""
+        fig, ax = plt.subplots(figsize=(7.0, 3.3), dpi=130)
+        if history_df is None or history_df.empty:
+            ax.text(0.5, 0.5, "No saved history runs yet", ha="center", va="center", color=cls.NEUTRAL)
+            ax.axis("off")
+            return fig
+
+        ordered = history_df.sort_values("Run ID")
+        x = np.arange(1, len(ordered) + 1)
+        ax.plot(x, ordered["Composite (%)"], marker="o", linewidth=2.2, color=cls.PRIMARY, label="Composite (%)")
+        ax.plot(x, ordered["Coverage (%)"], marker="s", linewidth=1.8, linestyle="--", color=cls.SUCCESS, label="Coverage (%)")
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"Run #{rid}" for rid in ordered["Run ID"]], fontsize=8.5)
+        ax.set_ylim(0, 105)
+        ax.set_ylabel("Score (%)")
+        ax.set_title("Resume Match Progress Over Time", fontsize=11, fontweight="bold", color=cls.PRIMARY, pad=10)
+        ax.grid(True, linestyle="--", alpha=0.35)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.legend(fontsize=8.5)
         fig.tight_layout()
         return fig

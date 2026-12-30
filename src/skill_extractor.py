@@ -130,5 +130,61 @@ class SkillExtractor:
 
         return results
 
+    def get_dictionary_entries(self) -> List[Dict[str, str]]:
+        """Return all dictionary skills as flat records for UI browsing/searching."""
+        with self.dictionary_path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        rows: List[Dict[str, str]] = []
+        for category, items in data.get("categories", {}).items():
+            for item in items:
+                rows.append(
+                    {
+                        "Skill": item["name"],
+                        "Category": category,
+                        "Aliases": ", ".join(item.get("aliases", [])),
+                        "Suggestion": item.get("suggestion", ""),
+                    }
+                )
+        return rows
+
+    def add_custom_skill(
+        self,
+        category: str,
+        name: str,
+        aliases: Optional[List[str]] = None,
+        suggestion: str = "",
+    ) -> None:
+        """Persist a new canonical skill into the JSON dictionary and reload patterns."""
+        clean_name = name.strip()
+        clean_cat = category.strip()
+        if not clean_name or not clean_cat:
+            raise ValueError("Skill name and category are required.")
+
+        with self.dictionary_path.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+
+        categories = data.setdefault("categories", {})
+        cat_items = categories.setdefault(clean_cat, [])
+        existing_lower = {
+            item["name"].strip().lower()
+            for items in categories.values()
+            for item in items
+        }
+        if clean_name.lower() in existing_lower:
+            raise ValueError(f"Skill '{clean_name}' already exists in the dictionary.")
+
+        clean_aliases = [a.strip() for a in (aliases or []) if a.strip()]
+        cat_items.append(
+            {
+                "name": clean_name,
+                "aliases": clean_aliases,
+                "suggestion": suggestion.strip()
+                or f"Build practical experience with {clean_name} and highlight it in your projects.",
+            }
+        )
+        with self.dictionary_path.open("w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2, ensure_ascii=False)
+        self._load_dictionary()
+
 
 UnionPath = Path | str

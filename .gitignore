@@ -8,3 +8,4 @@ env/
 .DS_Store
 Thumbs.db
 *.log
+data/analysis_history.db

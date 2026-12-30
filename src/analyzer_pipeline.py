@@ -11,6 +11,7 @@ from .document_parser import ResumeParser
 from .gap_analyzer import SkillGapAnalyzer
 from .matcher import ResumeMatcher
 from .models import AnalysisReport, DocumentExtractionResult
+from .section_analyzer import ResumeSectionAnalyzer
 from .skill_extractor import SkillExtractor
 from .text_preprocessor import TextPreprocessor
 
@@ -33,6 +34,7 @@ class ResumeAnalysisPipeline:
             coverage_weight=coverage_weight, tfidf_weight=tfidf_weight
         )
         self.gap_analyzer = SkillGapAnalyzer()
+        self.section_analyzer = ResumeSectionAnalyzer()
 
     def analyze_uploaded_file(
         self, file_obj: BinaryIO, filename: str, job_description: str
@@ -120,6 +122,8 @@ class ResumeAnalysisPipeline:
             suggestions,
         ) = self.gap_analyzer.analyze(resume_skills, jd_skills)
 
+        section_check = self.section_analyzer.analyze(doc_result.raw_text)
+
         return AnalysisReport(
             resume_filename=doc_result.filename,
             resume_word_count=doc_result.word_count,
@@ -135,12 +139,42 @@ class ResumeAnalysisPipeline:
             top_jd_keywords=top_keywords,
             actionable_suggestions=suggestions,
             warnings=all_warnings,
+            section_check=section_check,
             metadata={
                 "file_type": doc_result.file_type,
                 "page_count": doc_result.page_count,
                 "dictionary_size": self.extractor.total_dictionary_skills,
             },
         )
+
+    def compare_resume_against_jds(
+        self,
+        doc_result: DocumentExtractionResult,
+        named_jds: dict[str, str],
+    ) -> pd.DataFrame:
+        """Compare a single parsed resume against multiple named job descriptions."""
+        rows = []
+        for role_name, jd_text in named_jds.items():
+            if not jd_text or not jd_text.strip():
+                continue
+            report = self._run_core_analysis(doc_result, jd_text)
+            m = report.metrics
+            top_missing = ", ".join(x.skill for x in report.missing_skills[:5]) or "None"
+            rows.append(
+                {
+                    "Target Role": role_name,
+                    "Composite (%)": m.composite_match_score,
+                    "Coverage (%)": m.keyword_coverage_score,
+                    "TF-IDF (%)": m.tfidf_cosine_similarity,
+                    "Matched / JD": f"{m.matched_skill_count} / {m.total_jd_skill_count}",
+                    "Match Band": m.match_band,
+                    "Top Missing Skills": top_missing,
+                }
+            )
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            df = df.sort_values("Composite (%)", ascending=False).reset_index(drop=True)
+        return df
 
     @staticmethod
     def report_to_dataframe(report: AnalysisReport) -> pd.DataFrame:

@@ -93,4 +93,5 @@ class AnalysisReport:
         "potential keyword and skill gaps. Match scores do not guarantee "
         "employment outcomes and should not be used for automated hiring decisions."
     )
+    section_check: Optional[object] = None
     metadata: Optional[Dict[str, object]] = None

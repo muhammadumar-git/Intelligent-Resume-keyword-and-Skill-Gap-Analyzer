@@ -13,6 +13,9 @@ from .text_preprocessor import TextPreprocessor
 from .skill_extractor import SkillExtractor
 from .matcher import ResumeMatcher
 from .gap_analyzer import SkillGapAnalyzer
+from .section_analyzer import ResumeSectionAnalyzer, SectionCheckResult
+from .history_store import AnalysisHistoryStore
+from .report_exporter import ReportExporter
 from .visualizer import ChartGenerator
 from .analyzer_pipeline import ResumeAnalysisPipeline
 
@@ -29,6 +32,10 @@ __all__ = [
     "SkillExtractor",
     "ResumeMatcher",
     "SkillGapAnalyzer",
+    "ResumeSectionAnalyzer",
+    "SectionCheckResult",
+    "AnalysisHistoryStore",
+    "ReportExporter",
     "ChartGenerator",
     "ResumeAnalysisPipeline",
 ]
