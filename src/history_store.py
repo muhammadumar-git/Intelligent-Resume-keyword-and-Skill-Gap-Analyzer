@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
@@ -19,8 +20,13 @@ class AnalysisHistoryStore:
         if db_path is None:
             db_path = Path(__file__).resolve().parent.parent / "data" / "analysis_history.db"
         self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_schema()
+        try:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+            self._init_schema()
+        except (OSError, sqlite3.OperationalError):
+            # Fallback for read-only cloud/container filesystems
+            self.db_path = Path(tempfile.gettempdir()) / "resume_analyzer_history.db"
+            self._init_schema()
 
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(str(self.db_path))
